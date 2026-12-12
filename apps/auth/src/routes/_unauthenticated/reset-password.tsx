@@ -1,5 +1,5 @@
 import { useCallback } from "react"
-import { createFileRoute } from "@tanstack/react-router"
+import { Link, createFileRoute } from "@tanstack/react-router"
 import { useMutation } from "@tanstack/react-query"
 import { z } from "zod"
 
@@ -11,8 +11,7 @@ import {
   FieldLabel,
 } from "@auth-plattform/ui/components/field"
 import { Input } from "@auth-plattform/ui/components/input"
-import { Button, buttonVariants } from "@auth-plattform/ui/components/button"
-import { cn } from "@auth-plattform/ui/lib/utils"
+import { Button } from "@auth-plattform/ui/components/button"
 
 import { authClient } from "@/lib/auth/client/auth-client"
 
@@ -27,8 +26,6 @@ export const Route = createFileRoute("/_unauthenticated/reset-password")({
   validateSearch: searchSchema,
   component: RouteComponent,
 })
-
-const linkClassName = cn(buttonVariants({ variant: "link", size: "sm" }), "p-0")
 
 function RouteComponent() {
   const { token, error } = Route.useSearch()
@@ -69,12 +66,13 @@ function RouteComponent() {
           <p className="text-sm text-muted-foreground">
             This reset link is invalid or has expired.
           </p>
-          <a
-            href="/forgot-password"
-            className={cn(linkClassName, "self-start")}
-          >
-            Request a new link
-          </a>
+          <Button
+            variant="link"
+            size="sm"
+            nativeButton={false}
+            className="self-start p-0"
+            render={<Link to="/forgot-password">Request a new link</Link>}
+          />
         </div>
       </main>
     )
@@ -88,9 +86,13 @@ function RouteComponent() {
           <p className="text-sm text-muted-foreground">
             Your password was changed. You can now log in with it.
           </p>
-          <a href="/login" className={cn(linkClassName, "self-start")}>
-            Log in
-          </a>
+          <Button
+            variant="link"
+            size="sm"
+            nativeButton={false}
+            className="self-start p-0"
+            render={<Link to="/login">Log in</Link>}
+          />
         </div>
       </main>
     )

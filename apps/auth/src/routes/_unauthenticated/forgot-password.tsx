@@ -1,5 +1,5 @@
 import { useCallback } from "react"
-import { createFileRoute } from "@tanstack/react-router"
+import { Link, createFileRoute } from "@tanstack/react-router"
 import { useMutation } from "@tanstack/react-query"
 import { z } from "zod"
 
@@ -9,8 +9,7 @@ import {
   FieldLabel,
 } from "@auth-plattform/ui/components/field"
 import { Input } from "@auth-plattform/ui/components/input"
-import { Button, buttonVariants } from "@auth-plattform/ui/components/button"
-import { cn } from "@auth-plattform/ui/lib/utils"
+import { Button } from "@auth-plattform/ui/components/button"
 
 import { authClient } from "@/lib/auth/client/auth-client"
 
@@ -80,15 +79,13 @@ function RouteComponent() {
         )}
         <div className="flex items-center justify-center gap-2 text-center text-sm text-muted-foreground">
           Remembered your password?
-          <a
-            href="/login"
-            className={cn(
-              buttonVariants({ variant: "link", size: "sm" }),
-              "p-0"
-            )}
-          >
-            Log in
-          </a>
+          <Button
+            variant="link"
+            size="sm"
+            nativeButton={false}
+            className="p-0"
+            render={<Link to="/login">Log in</Link>}
+          />
         </div>
       </div>
     </main>
