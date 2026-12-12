@@ -1,5 +1,5 @@
 import { useCallback } from "react"
-import { createFileRoute, redirect } from "@tanstack/react-router"
+import { Link, createFileRoute, redirect } from "@tanstack/react-router"
 import { useMutation } from "@tanstack/react-query"
 
 import {
@@ -74,6 +74,13 @@ function RouteComponent() {
                 <Input name="password" type="password" required />
               </FieldGroup>
             </Field>
+            <Button
+              variant="link"
+              size="sm"
+              nativeButton={false}
+              className="self-end p-0"
+              render={<Link to="/forgot-password">Forgot password?</Link>}
+            />
           </div>
           <Button type="submit" variant="default" className="flex w-full">
             Login
