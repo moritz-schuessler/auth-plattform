@@ -10,6 +10,12 @@ import {
 } from "@auth-plattform/ui/components/field"
 import { Input } from "@auth-plattform/ui/components/input"
 import { Button } from "@auth-plattform/ui/components/button"
+import {
+  Card,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@auth-plattform/ui/components/card"
 
 import { authClient } from "@/lib/auth/client/auth-client"
 
@@ -95,16 +101,16 @@ function RouteComponent() {
             Login
           </Button>
         </form>
-        <div className="flex items-center justify-center gap-2 text-center text-sm text-muted-foreground">
-          Don't have an account?
-          <Button
-            variant="link"
-            size="sm"
-            nativeButton={false}
-            className="p-0"
-            render={<Link to="/signup">Sign Up</Link>}
-          />
-        </div>
+        <Card size="sm">
+          <CardHeader>
+            <CardTitle>No account yet?</CardTitle>
+            <CardDescription>
+              Accounts are invitation only. Ask your administrator to invite
+              you, then use the link in the invitation email to set your
+              password.
+            </CardDescription>
+          </CardHeader>
+        </Card>
       </div>
     </main>
   )
