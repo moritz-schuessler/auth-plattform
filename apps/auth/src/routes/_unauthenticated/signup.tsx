@@ -1,5 +1,5 @@
 import { useCallback } from "react"
-import { createFileRoute, redirect } from "@tanstack/react-router"
+import { Link, createFileRoute, useNavigate } from "@tanstack/react-router"
 import { useMutation } from "@tanstack/react-query"
 import { createServerFn } from "@tanstack/react-start"
 import { z } from "zod"
@@ -12,8 +12,7 @@ import {
   FieldLabel,
 } from "@auth-plattform/ui/components/field"
 import { Input } from "@auth-plattform/ui/components/input"
-import { Button, buttonVariants } from "@auth-plattform/ui/components/button"
-import { cn } from "@auth-plattform/ui/lib/utils"
+import { Button } from "@auth-plattform/ui/components/button"
 
 import { authClient } from "@/lib/auth/client/auth-client"
 import { auth } from "@/lib/auth/server/auth"
@@ -108,6 +107,7 @@ export const Route = createFileRoute("/_unauthenticated/signup")({
 function RouteComponent() {
   const invitation = Route.useLoaderData()
   const { token } = Route.useSearch()
+  const navigate = useNavigate()
 
   const mutation = useMutation({
     mutationFn: async (data: { token: string; password: string }) => {
@@ -130,7 +130,7 @@ function RouteComponent() {
         return
       }
 
-      throw redirect({ to: "/" })
+      void navigate({ to: "/dashboard" })
     },
   })
 
@@ -203,15 +203,13 @@ function RouteComponent() {
         )}
         <div className="flex items-center justify-center gap-2 text-center text-sm text-muted-foreground">
           Already have an account?
-          <a
-            href="/login"
-            className={cn(
-              buttonVariants({ variant: "link", size: "sm" }),
-              "p-0"
-            )}
-          >
-            Log in
-          </a>
+          <Button
+            variant="link"
+            size="sm"
+            nativeButton={false}
+            className="p-0"
+            render={<Link to="/login">Log in</Link>}
+          />
         </div>
       </div>
     </main>

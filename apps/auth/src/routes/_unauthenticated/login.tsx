@@ -1,15 +1,15 @@
 import { useCallback } from "react"
-import { Link, createFileRoute, redirect } from "@tanstack/react-router"
+import { Link, createFileRoute, useNavigate } from "@tanstack/react-router"
 import { useMutation } from "@tanstack/react-query"
 
 import {
   Field,
+  FieldError,
   FieldGroup,
   FieldLabel,
 } from "@auth-plattform/ui/components/field"
 import { Input } from "@auth-plattform/ui/components/input"
-import { Button, buttonVariants } from "@auth-plattform/ui/components/button"
-import { cn } from "@auth-plattform/ui/lib/utils"
+import { Button } from "@auth-plattform/ui/components/button"
 
 import { authClient } from "@/lib/auth/client/auth-client"
 
@@ -18,6 +18,7 @@ export const Route = createFileRoute("/_unauthenticated/login")({
 })
 
 function RouteComponent() {
+  const navigate = useNavigate()
   const mutation = useMutation({
     mutationFn: async (data: { email: string; password: string }) => {
       const response = await authClient.signIn.email({
@@ -37,7 +38,7 @@ function RouteComponent() {
         return
       }
 
-      throw redirect({ to: "/" })
+      void navigate({ to: "/dashboard" })
     },
   })
 
@@ -81,22 +82,28 @@ function RouteComponent() {
               className="self-end p-0"
               render={<Link to="/forgot-password">Forgot password?</Link>}
             />
+            {mutation.isError && (
+              <FieldError>{mutation.error.message}</FieldError>
+            )}
           </div>
-          <Button type="submit" variant="default" className="flex w-full">
+          <Button
+            type="submit"
+            variant="default"
+            className="flex w-full"
+            disabled={mutation.isPending}
+          >
             Login
           </Button>
         </form>
         <div className="flex items-center justify-center gap-2 text-center text-sm text-muted-foreground">
           Don't have an account?
-          <a
-            href="/signup"
-            className={cn(
-              buttonVariants({ variant: "link", size: "sm" }),
-              "p-0"
-            )}
-          >
-            Sign Up
-          </a>
+          <Button
+            variant="link"
+            size="sm"
+            nativeButton={false}
+            className="p-0"
+            render={<Link to="/signup">Sign Up</Link>}
+          />
         </div>
       </div>
     </main>
