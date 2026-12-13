@@ -2,6 +2,7 @@ import { useMutation } from "@tanstack/react-query"
 import { useRouter } from "@tanstack/react-router"
 import { createServerFn } from "@tanstack/react-start"
 import { z } from "zod"
+import useFollowRedirect from "../../../-hooks/use-follow-redirect"
 import { auth } from "@/lib/auth/server/auth"
 import { requireAdmin } from "@/lib/auth/server/guards"
 import {
@@ -41,6 +42,7 @@ const sendInvitation = createServerFn({ method: "POST" })
 
 const useSendInvitation = () => {
   const router = useRouter()
+  const followRedirect = useFollowRedirect()
 
   return useMutation({
     mutationFn: (data: z.infer<typeof sendInvitationSchema>) =>
@@ -48,6 +50,7 @@ const useSendInvitation = () => {
     onSuccess: async () => {
       await router.invalidate()
     },
+    onError: followRedirect,
   })
 }
 

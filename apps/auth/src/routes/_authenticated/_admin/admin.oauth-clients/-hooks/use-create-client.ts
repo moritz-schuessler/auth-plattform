@@ -1,8 +1,8 @@
 import { useMutation } from "@tanstack/react-query"
-import { isRedirect, useRouter } from "@tanstack/react-router"
 import { createServerFn } from "@tanstack/react-start"
 import { getRequestHeaders } from "@tanstack/react-start/server"
 import { createClientSchema } from "../-schemas/create-client"
+import useFollowRedirect from "../../../-hooks/use-follow-redirect"
 import useClientSecret from "./use-client-secret"
 import type { CreateClientInput } from "../-schemas/create-client"
 import { auth } from "@/lib/auth/server/auth"
@@ -34,7 +34,7 @@ const createOAuthClient = createServerFn({ method: "POST" })
 
 const useCreateClient = () => {
   const { setClientSecret } = useClientSecret()
-  const router = useRouter()
+  const followRedirect = useFollowRedirect()
 
   return useMutation({
     mutationFn: async (data: CreateClientInput) => {
@@ -47,13 +47,7 @@ const useCreateClient = () => {
         setClientSecret({ reason: "created", ...client, client_secret })
       }
     },
-    onError: async (error) => {
-      if (!isRedirect(error)) {
-        return
-      }
-
-      await router.navigate(router.resolveRedirect(error).options)
-    },
+    onError: followRedirect,
     gcTime: 0,
   })
 }
