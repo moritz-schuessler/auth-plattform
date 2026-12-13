@@ -65,7 +65,7 @@ function RouteComponent() {
       <div className="flex w-full max-w-[60ch] flex-col gap-6">
         <h1 className="text-2xl">Login to your Account</h1>
         <form
-          className="flex h-full flex-col items-center justify-center gap-6"
+          className="flex flex-col items-center justify-center gap-6"
           onSubmit={handleSubmit}
         >
           <div className="flex w-full flex-col gap-4">

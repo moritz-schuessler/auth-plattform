@@ -74,7 +74,7 @@ const consumeInvitation = async (token: string) => {
 const sendInvitationEmail = async (user: { id: string; email: string }) => {
   const context = await auth.$context
   const token = await issueInvitation(user.id)
-  const url = new URL("/signup", new URL(context.baseURL).origin)
+  const url = new URL("/accept-invitation", new URL(context.baseURL).origin)
 
   url.searchParams.set("token", token)
 

@@ -13,10 +13,10 @@ import { Route as UnauthenticatedRouteRouteImport } from './routes/_unauthentica
 import { Route as PublicRouteRouteImport } from './routes/_public/route'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as PublicIndexRouteImport } from './routes/_public/index'
-import { Route as UnauthenticatedSignupRouteImport } from './routes/_unauthenticated/signup'
 import { Route as UnauthenticatedResetPasswordRouteImport } from './routes/_unauthenticated/reset-password'
 import { Route as UnauthenticatedLoginRouteImport } from './routes/_unauthenticated/login'
 import { Route as UnauthenticatedForgotPasswordRouteImport } from './routes/_unauthenticated/forgot-password'
+import { Route as UnauthenticatedAcceptInvitationRouteImport } from './routes/_unauthenticated/accept-invitation'
 import { Route as AuthenticatedAdminRouteRouteImport } from './routes/_authenticated/_admin/route'
 import { Route as AuthenticatedDashboardIndexRouteImport } from './routes/_authenticated/dashboard/index'
 import { Route as AuthenticatedAccountIndexRouteImport } from './routes/_authenticated/account/index'
@@ -47,11 +47,6 @@ const PublicIndexRoute = PublicIndexRouteImport.update({
   path: '/',
   getParentRoute: () => PublicRouteRoute,
 } as any)
-const UnauthenticatedSignupRoute = UnauthenticatedSignupRouteImport.update({
-  id: '/signup',
-  path: '/signup',
-  getParentRoute: () => UnauthenticatedRouteRoute,
-} as any)
 const UnauthenticatedResetPasswordRoute =
   UnauthenticatedResetPasswordRouteImport.update({
     id: '/reset-password',
@@ -67,6 +62,12 @@ const UnauthenticatedForgotPasswordRoute =
   UnauthenticatedForgotPasswordRouteImport.update({
     id: '/forgot-password',
     path: '/forgot-password',
+    getParentRoute: () => UnauthenticatedRouteRoute,
+  } as any)
+const UnauthenticatedAcceptInvitationRoute =
+  UnauthenticatedAcceptInvitationRouteImport.update({
+    id: '/accept-invitation',
+    path: '/accept-invitation',
     getParentRoute: () => UnauthenticatedRouteRoute,
   } as any)
 const AuthenticatedAdminRouteRoute = AuthenticatedAdminRouteRouteImport.update({
@@ -141,10 +142,10 @@ const apiDotwellKnownOauthAuthorizationServerApiAuthRoute =
 
 export interface FileRoutesByFullPath {
   '/': typeof PublicIndexRoute
+  '/accept-invitation': typeof UnauthenticatedAcceptInvitationRoute
   '/forgot-password': typeof UnauthenticatedForgotPasswordRoute
   '/login': typeof UnauthenticatedLoginRoute
   '/reset-password': typeof UnauthenticatedResetPasswordRoute
-  '/signup': typeof UnauthenticatedSignupRoute
   '/account/': typeof AuthenticatedAccountIndexRoute
   '/dashboard/': typeof AuthenticatedDashboardIndexRoute
   '/admin/oauth-clients': typeof AuthenticatedAdminAdminOauthClientsRouteRouteWithChildren
@@ -159,10 +160,10 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof PublicIndexRoute
+  '/accept-invitation': typeof UnauthenticatedAcceptInvitationRoute
   '/forgot-password': typeof UnauthenticatedForgotPasswordRoute
   '/login': typeof UnauthenticatedLoginRoute
   '/reset-password': typeof UnauthenticatedResetPasswordRoute
-  '/signup': typeof UnauthenticatedSignupRoute
   '/account': typeof AuthenticatedAccountIndexRoute
   '/dashboard': typeof AuthenticatedDashboardIndexRoute
   '/api/auth/$': typeof apiApiAuthSplatRoute
@@ -180,10 +181,10 @@ export interface FileRoutesById {
   '/_public': typeof PublicRouteRouteWithChildren
   '/_unauthenticated': typeof UnauthenticatedRouteRouteWithChildren
   '/_authenticated/_admin': typeof AuthenticatedAdminRouteRouteWithChildren
+  '/_unauthenticated/accept-invitation': typeof UnauthenticatedAcceptInvitationRoute
   '/_unauthenticated/forgot-password': typeof UnauthenticatedForgotPasswordRoute
   '/_unauthenticated/login': typeof UnauthenticatedLoginRoute
   '/_unauthenticated/reset-password': typeof UnauthenticatedResetPasswordRoute
-  '/_unauthenticated/signup': typeof UnauthenticatedSignupRoute
   '/_public/': typeof PublicIndexRoute
   '/_authenticated/account/': typeof AuthenticatedAccountIndexRoute
   '/_authenticated/dashboard/': typeof AuthenticatedDashboardIndexRoute
@@ -201,10 +202,10 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/accept-invitation'
     | '/forgot-password'
     | '/login'
     | '/reset-password'
-    | '/signup'
     | '/account/'
     | '/dashboard/'
     | '/admin/oauth-clients'
@@ -219,10 +220,10 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/accept-invitation'
     | '/forgot-password'
     | '/login'
     | '/reset-password'
-    | '/signup'
     | '/account'
     | '/dashboard'
     | '/api/auth/$'
@@ -239,10 +240,10 @@ export interface FileRouteTypes {
     | '/_public'
     | '/_unauthenticated'
     | '/_authenticated/_admin'
+    | '/_unauthenticated/accept-invitation'
     | '/_unauthenticated/forgot-password'
     | '/_unauthenticated/login'
     | '/_unauthenticated/reset-password'
-    | '/_unauthenticated/signup'
     | '/_public/'
     | '/_authenticated/account/'
     | '/_authenticated/dashboard/'
@@ -295,13 +296,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PublicIndexRouteImport
       parentRoute: typeof PublicRouteRoute
     }
-    '/_unauthenticated/signup': {
-      id: '/_unauthenticated/signup'
-      path: '/signup'
-      fullPath: '/signup'
-      preLoaderRoute: typeof UnauthenticatedSignupRouteImport
-      parentRoute: typeof UnauthenticatedRouteRoute
-    }
     '/_unauthenticated/reset-password': {
       id: '/_unauthenticated/reset-password'
       path: '/reset-password'
@@ -321,6 +315,13 @@ declare module '@tanstack/react-router' {
       path: '/forgot-password'
       fullPath: '/forgot-password'
       preLoaderRoute: typeof UnauthenticatedForgotPasswordRouteImport
+      parentRoute: typeof UnauthenticatedRouteRoute
+    }
+    '/_unauthenticated/accept-invitation': {
+      id: '/_unauthenticated/accept-invitation'
+      path: '/accept-invitation'
+      fullPath: '/accept-invitation'
+      preLoaderRoute: typeof UnauthenticatedAcceptInvitationRouteImport
       parentRoute: typeof UnauthenticatedRouteRoute
     }
     '/_authenticated/_admin': {
@@ -482,17 +483,17 @@ const PublicRouteRouteWithChildren = PublicRouteRoute._addFileChildren(
 )
 
 interface UnauthenticatedRouteRouteChildren {
+  UnauthenticatedAcceptInvitationRoute: typeof UnauthenticatedAcceptInvitationRoute
   UnauthenticatedForgotPasswordRoute: typeof UnauthenticatedForgotPasswordRoute
   UnauthenticatedLoginRoute: typeof UnauthenticatedLoginRoute
   UnauthenticatedResetPasswordRoute: typeof UnauthenticatedResetPasswordRoute
-  UnauthenticatedSignupRoute: typeof UnauthenticatedSignupRoute
 }
 
 const UnauthenticatedRouteRouteChildren: UnauthenticatedRouteRouteChildren = {
+  UnauthenticatedAcceptInvitationRoute: UnauthenticatedAcceptInvitationRoute,
   UnauthenticatedForgotPasswordRoute: UnauthenticatedForgotPasswordRoute,
   UnauthenticatedLoginRoute: UnauthenticatedLoginRoute,
   UnauthenticatedResetPasswordRoute: UnauthenticatedResetPasswordRoute,
-  UnauthenticatedSignupRoute: UnauthenticatedSignupRoute,
 }
 
 const UnauthenticatedRouteRouteWithChildren =

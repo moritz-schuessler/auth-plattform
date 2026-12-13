@@ -97,7 +97,7 @@ const register = createServerFn({ method: "POST" })
     return { email: invitation.email }
   })
 
-export const Route = createFileRoute("/_unauthenticated/signup")({
+export const Route = createFileRoute("/_unauthenticated/accept-invitation")({
   validateSearch: searchSchema,
   loaderDeps: ({ search }) => ({ token: search.token }),
   loader: ({ deps }) => getInvitation({ data: { token: deps.token } }),
@@ -119,7 +119,7 @@ function RouteComponent() {
       })
 
       if (response.error) {
-        throw new Error(response.error.message || "Sign Up failed")
+        throw new Error(response.error.message || "Login failed")
       }
 
       return response
@@ -148,9 +148,9 @@ function RouteComponent() {
   )
 
   return (
-    <main className="flex w-full flex-col items-center justify-center">
+    <main className="flex h-full w-full flex-col items-center justify-center">
       <div className="flex w-full max-w-[60ch] flex-col gap-6">
-        <h1 className="text-2xl">Create an Account</h1>
+        <h1 className="text-2xl">Set your password</h1>
         {invitation ? (
           <form
             className="flex h-full flex-col items-center justify-center gap-6"
@@ -193,7 +193,7 @@ function RouteComponent() {
               className="flex w-full"
               disabled={mutation.isPending}
             >
-              Sign Up
+              Set password
             </Button>
           </form>
         ) : (
