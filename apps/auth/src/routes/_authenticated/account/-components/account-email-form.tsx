@@ -1,5 +1,5 @@
 import { useState } from "react"
-import { useNavigate } from "@tanstack/react-router"
+import { isRedirect, useNavigate } from "@tanstack/react-router"
 import { Button } from "@auth-plattform/ui/components/button"
 import {
   Field,
@@ -97,7 +97,7 @@ const AccountEmailForm = ({ user, linkError }: AccountEmailFormProps) => {
             </Button>
           </div>
         )}
-        {cancelMutation.isError && (
+        {cancelMutation.isError && !isRedirect(cancelMutation.error) && (
           <FieldError>{cancelMutation.error.message}</FieldError>
         )}
       </Field>

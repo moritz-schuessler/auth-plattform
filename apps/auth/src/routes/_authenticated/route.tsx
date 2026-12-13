@@ -1,4 +1,5 @@
 import { Outlet, createFileRoute } from "@tanstack/react-router"
+import useWatchSession from "./-hooks/use-watch-session"
 import { requireSession } from "@/lib/auth/server/guards"
 import AppNavigation from "@/components/navigation/app-navigation"
 
@@ -11,6 +12,7 @@ export const Route = createFileRoute("/_authenticated")({
 
 function PathlessLayoutComponent() {
   const { user } = Route.useRouteContext()
+  useWatchSession()
 
   const isAdmin = user.role?.includes("admin") ?? false
 

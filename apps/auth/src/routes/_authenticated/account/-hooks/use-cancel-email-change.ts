@@ -2,6 +2,7 @@ import { useMutation } from "@tanstack/react-query"
 import { useRouter } from "@tanstack/react-router"
 import { createServerFn } from "@tanstack/react-start"
 import { eq } from "drizzle-orm"
+import useFollowRedirect from "../../-hooks/use-follow-redirect"
 import { requireSession } from "@/lib/auth/server/guards"
 import db from "@/data/db"
 import { user } from "@/data/schema"
@@ -19,6 +20,7 @@ const cancelEmailChange = createServerFn({ method: "POST" }).handler(
 
 const useCancelEmailChange = () => {
   const router = useRouter()
+  const followRedirect = useFollowRedirect()
 
   return useMutation({
     mutationFn: async () => {
@@ -27,6 +29,7 @@ const useCancelEmailChange = () => {
     onSuccess: async () => {
       await router.invalidate()
     },
+    onError: followRedirect,
   })
 }
 

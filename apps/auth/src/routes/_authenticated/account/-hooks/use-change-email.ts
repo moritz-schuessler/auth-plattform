@@ -1,8 +1,10 @@
 import { useMutation } from "@tanstack/react-query"
 import { useRouter } from "@tanstack/react-router"
+import useEnsureSession from "../../-hooks/use-ensure-session"
 import { authClient } from "@/lib/auth/client/auth-client"
 
 const useChangeEmail = () => {
+  const ensureSession = useEnsureSession()
   const router = useRouter()
 
   return useMutation({
@@ -13,6 +15,7 @@ const useChangeEmail = () => {
       })
 
       if (response.error) {
+        await ensureSession(response.error.status)
         throw new Error(response.error.message || "Change email failed")
       }
 

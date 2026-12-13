@@ -1,3 +1,4 @@
+import { isRedirect } from "@tanstack/react-router"
 import { Button } from "@auth-plattform/ui/components/button"
 import useSendInvitation from "../-hooks/use-send-invitation"
 
@@ -41,7 +42,7 @@ const UserInvitation = ({
             try again.
           </span>
         )}
-        {mutation.isError && (
+        {mutation.isError && !isRedirect(mutation.error) && (
           <span className="text-destructive">{mutation.error.message}</span>
         )}
         {mutation.isSuccess && <span>Invitation sent.</span>}
