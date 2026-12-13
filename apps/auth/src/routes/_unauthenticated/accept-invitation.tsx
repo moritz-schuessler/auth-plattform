@@ -1,5 +1,5 @@
 import { useCallback } from "react"
-import { createFileRoute, redirect } from "@tanstack/react-router"
+import { Link, createFileRoute, useNavigate } from "@tanstack/react-router"
 import { useMutation } from "@tanstack/react-query"
 import { createServerFn } from "@tanstack/react-start"
 import { z } from "zod"
@@ -12,8 +12,7 @@ import {
   FieldLabel,
 } from "@auth-plattform/ui/components/field"
 import { Input } from "@auth-plattform/ui/components/input"
-import { Button, buttonVariants } from "@auth-plattform/ui/components/button"
-import { cn } from "@auth-plattform/ui/lib/utils"
+import { Button } from "@auth-plattform/ui/components/button"
 
 import { authClient } from "@/lib/auth/client/auth-client"
 import { auth } from "@/lib/auth/server/auth"
@@ -98,7 +97,7 @@ const register = createServerFn({ method: "POST" })
     return { email: invitation.email }
   })
 
-export const Route = createFileRoute("/_unauthenticated/signup")({
+export const Route = createFileRoute("/_unauthenticated/accept-invitation")({
   validateSearch: searchSchema,
   loaderDeps: ({ search }) => ({ token: search.token }),
   loader: ({ deps }) => getInvitation({ data: { token: deps.token } }),
@@ -108,6 +107,7 @@ export const Route = createFileRoute("/_unauthenticated/signup")({
 function RouteComponent() {
   const invitation = Route.useLoaderData()
   const { token } = Route.useSearch()
+  const navigate = useNavigate()
 
   const mutation = useMutation({
     mutationFn: async (data: { token: string; password: string }) => {
@@ -119,7 +119,7 @@ function RouteComponent() {
       })
 
       if (response.error) {
-        throw new Error(response.error.message || "Sign Up failed")
+        throw new Error(response.error.message || "Login failed")
       }
 
       return response
@@ -130,7 +130,7 @@ function RouteComponent() {
         return
       }
 
-      throw redirect({ to: "/" })
+      void navigate({ to: "/dashboard" })
     },
   })
 
@@ -148,9 +148,9 @@ function RouteComponent() {
   )
 
   return (
-    <main className="flex w-full flex-col items-center justify-center">
+    <main className="flex h-full w-full flex-col items-center justify-center">
       <div className="flex w-full max-w-[60ch] flex-col gap-6">
-        <h1 className="text-2xl">Create an Account</h1>
+        <h1 className="text-2xl">Set your password</h1>
         {invitation ? (
           <form
             className="flex h-full flex-col items-center justify-center gap-6"
@@ -193,7 +193,7 @@ function RouteComponent() {
               className="flex w-full"
               disabled={mutation.isPending}
             >
-              Sign Up
+              Set password
             </Button>
           </form>
         ) : (
@@ -203,15 +203,13 @@ function RouteComponent() {
         )}
         <div className="flex items-center justify-center gap-2 text-center text-sm text-muted-foreground">
           Already have an account?
-          <a
-            href="/login"
-            className={cn(
-              buttonVariants({ variant: "link", size: "sm" }),
-              "p-0"
-            )}
-          >
-            Log in
-          </a>
+          <Button
+            variant="link"
+            size="sm"
+            nativeButton={false}
+            className="p-0"
+            render={<Link to="/login">Log in</Link>}
+          />
         </div>
       </div>
     </main>

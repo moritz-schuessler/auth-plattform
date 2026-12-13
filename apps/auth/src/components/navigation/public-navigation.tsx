@@ -21,18 +21,11 @@ const PublicNavigation = ({ isAuthenticated }: PublicNavigationProps) => {
             render={<Link to="/dashboard">dashboard</Link>}
           />
         ) : (
-          <>
-            <Button
-              variant="link"
-              nativeButton={false}
-              render={<Link to="/login">login</Link>}
-            />
-            <Button
-              variant="link"
-              nativeButton={false}
-              render={<Link to="/signup">sign up</Link>}
-            />
-          </>
+          <Button
+            variant="link"
+            nativeButton={false}
+            render={<Link to="/login">login</Link>}
+          />
         )}
       </nav>
     </header>

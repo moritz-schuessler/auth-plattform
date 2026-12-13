@@ -1,15 +1,21 @@
 import { useCallback } from "react"
-import { Link, createFileRoute, redirect } from "@tanstack/react-router"
+import { Link, createFileRoute, useNavigate } from "@tanstack/react-router"
 import { useMutation } from "@tanstack/react-query"
 
 import {
   Field,
+  FieldError,
   FieldGroup,
   FieldLabel,
 } from "@auth-plattform/ui/components/field"
 import { Input } from "@auth-plattform/ui/components/input"
-import { Button, buttonVariants } from "@auth-plattform/ui/components/button"
-import { cn } from "@auth-plattform/ui/lib/utils"
+import { Button } from "@auth-plattform/ui/components/button"
+import {
+  Card,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@auth-plattform/ui/components/card"
 
 import { authClient } from "@/lib/auth/client/auth-client"
 
@@ -18,6 +24,7 @@ export const Route = createFileRoute("/_unauthenticated/login")({
 })
 
 function RouteComponent() {
+  const navigate = useNavigate()
   const mutation = useMutation({
     mutationFn: async (data: { email: string; password: string }) => {
       const response = await authClient.signIn.email({
@@ -37,7 +44,7 @@ function RouteComponent() {
         return
       }
 
-      throw redirect({ to: "/" })
+      void navigate({ to: "/dashboard" })
     },
   })
 
@@ -58,7 +65,7 @@ function RouteComponent() {
       <div className="flex w-full max-w-[60ch] flex-col gap-6">
         <h1 className="text-2xl">Login to your Account</h1>
         <form
-          className="flex h-full flex-col items-center justify-center gap-6"
+          className="flex flex-col items-center justify-center gap-6"
           onSubmit={handleSubmit}
         >
           <div className="flex w-full flex-col gap-4">
@@ -81,23 +88,29 @@ function RouteComponent() {
               className="self-end p-0"
               render={<Link to="/forgot-password">Forgot password?</Link>}
             />
+            {mutation.isError && (
+              <FieldError>{mutation.error.message}</FieldError>
+            )}
           </div>
-          <Button type="submit" variant="default" className="flex w-full">
+          <Button
+            type="submit"
+            variant="default"
+            className="flex w-full"
+            disabled={mutation.isPending}
+          >
             Login
           </Button>
         </form>
-        <div className="flex items-center justify-center gap-2 text-center text-sm text-muted-foreground">
-          Don't have an account?
-          <a
-            href="/signup"
-            className={cn(
-              buttonVariants({ variant: "link", size: "sm" }),
-              "p-0"
-            )}
-          >
-            Sign Up
-          </a>
-        </div>
+        <Card size="sm">
+          <CardHeader>
+            <CardTitle>No account yet?</CardTitle>
+            <CardDescription>
+              Accounts are invitation only. Ask your administrator to invite
+              you, then use the link in the invitation email to set your
+              password.
+            </CardDescription>
+          </CardHeader>
+        </Card>
       </div>
     </main>
   )
